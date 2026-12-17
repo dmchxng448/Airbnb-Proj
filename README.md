@@ -3,7 +3,7 @@ Listing characteristics and top ratings in Toronto, Vancouver, and Ottawa.
 
 STAT 429 individual poster project, University of Calgary, Fall 2026
 
-Inspired by past trips to **Toronto, Vancouver, and Ottawa,** this project investigates what makes a Canadian Airbnb listing truly "excellent". Using Inside Airbnb data for listings with at least 10 reviews, I apply **logistic regression** to identify which host and property characteristics increase the odds of earning a **4.9+ overall rating** - and test whether those drivers differ across the three cities (n = 13,322 listings).
+Inspired by past trips to **Toronto, Vancouver, and Ottawa,** this project investigates what makes a Canadian Airbnb listing truly "excellent". Using Inside Airbnb data for listings with at least 10 reviews, I apply **logistic regression** to identify which host and property characteristics increase the odds of earning a **4.9+ overall rating** - and test whether those drivers differ across the three cities.
 
 ### Research Questions:
 
@@ -68,9 +68,9 @@ Figures go to `output/figures/` and the odds-ratio table to `output/tables/`.
 
 ### Key Findings
 
-Estimates are odds ratios (OR) with 95% profile-likelihood confidence intervals (CI), obtained from the final model fit on the 70% training set. The full table is in `output/tables/odds-ratios.csv`.
+Estimates are odds ratios (OR) with 95% profile-likelihood confidence intervals (CI), obtained from the final model fit on the 70% training set (n = 13,322 listings). The full table is in `output/tables/odds_ratios.csv`.
 
-| Term | OR | 95CI | Reading |
+| Term | OR | 95% CI | Reading |
 |---|---|---|---|
 | Superhost | 2.84 | 2.60-3.11 | About 3x the odds of a 4.9+ rating |
 | Multi-listing host | 0.60 | 0.55-0.67 | About 40% lower odds |
@@ -82,12 +82,12 @@ Estimates are odds ratios (OR) with 95% profile-likelihood confidence intervals 
 
 - **RQ1** : Superhost status, multi-listing hosts, and capacity are clearly associated with 4.9+ ratings while private vs entire homes show no clear difference.
 - **RQ2** : Higher price is associated with higher odds in all three cities - most prevalent in Vancouver with an interval that overlaps the other two.
-- **Modest Prediction.** Held-out AUC of 0.670 against 0.673 on the training set - listing characteristics alone seperate top-rated listings poorly. 
+- **Modest Prediction.** Held-out AUC of 0.670 against 0.673 on the training set - listing characteristics alone separate top-rated listings poorly. 
 
 ### Limitations:
 
 - **Same-host listings are not independent.** Hosts could have multiple listings meaning not all entries were independent.
-- **Establisthed listings only.** 10+ review threshold rules out new/rarely booked listings.
+- **Established listings only.** 10+ review threshold rules out new/rarely booked listings.
 - **Singular snapshot.** Prices reflect a single point in time.
 - **Toronto dominant dataset.** Less precision for other cities so modest city difference is difficult to detect.
 - **Superhost overlaps with outcome.** The status is awarded based on ratings, hence the variable is partly a marker rather than a driver.
