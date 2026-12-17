@@ -47,8 +47,8 @@ airbnb-proj/
 │   └── tables/                     odds-ratio table
 ├── .gitignore                      files/folders to be ignored
 ├── AI_USE.md                       log of AI assistance
-├── README.md                       
-├── airbnb-poster.Rproj             log of AI assistance
+├── README.md                       plain-text guide (YOU ARE HERE)
+├── airbnb-poster.Rproj             project config. file
 └── bnb_excellence_poster.pdf       final poster
 ```
 
