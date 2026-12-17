@@ -1,4 +1,5 @@
-# Above 4.9: Modelling Excellence Across Canadian Airbnb Markets
+# Chasing the 4.9: What Sets Top-Rated Airbnbs Apart
+Listing characteristics and top ratings in Toronto, Vancouver, and Ottawa.
 
 STAT 429 individual poster project, University of Calgary, Fall 2026
 
@@ -26,44 +27,78 @@ This project uses publicly available short-term rental data from [Inside Airbnb]
 | `room_type` | Predictor | Entire home/apt, private room, shared room, hotel room |
 | `accommodates` | Predictor | Maximum number of guests |
 | `superhost` | Predictor | Host has Superhost status |
-| `instant_book` | Predictor | Listing can be booked without host approval |
 | `multi_host` | Predictor | Host has more than 1 listing in the city snapshot |
-| `host_years` | Predictor (candidate) | Years since the host joined Airbnb, at scrape date |
 | `city` | Predictor | Toronto (reference), Vancouver, Ottawa |
 | `rating` | Used for outcome / plots | Overall rating, 0-5 scale |
 | `n_reviews` | Inclusion filter | Total number of reviews |
-| `price` | Used for `log_price` | Nightly price as listed (CAD) |
+
+`instant_books` and `host_years` were considered but not used - host tenure could not be recovered from the following snapshots.
 
 ### Repository Structure:
 
 ```
-airbnb-poster/
-├── R/                  analysis scripts to be run in numbered order
+airbnb-proj/
+├── R/                              numbered analysis scripts
 ├── data/
-│   ├── raw/            downloaded snapshots (git-ignored)
-│   └── processed/      cleaned data and fitted model (git-ignored)
+│   ├── raw/                        downloaded snapshots (git-ignored)
+│   └── processed/                  cleaned data and fitted model (git-ignored)
 ├── output/
-│   ├── figures/        PNGs used on the poster
-│   └── tables/         odds-ratio table
-├── AI_USE.md           log of AI assistance
-├── SETUP.md            one-time R / Git / GitHub setup
-└── README.md
+│   ├── figures/                    PNGs used on the poster
+│   └── tables/                     odds-ratio table
+├── .gitignore                      files/folders to be ignored
+├── AI_USE.md                       log of AI assistance
+├── README.md                       
+├── airbnb-poster.Rproj             log of AI assistance
+└── darrencheng_stat429_poster.pdf  final poster
 ```
 
 ### Workflow:
 
+Requires R and Rstudio.
+
 1. Open `airbnb-poster.Rproj` in RStudio (scripts assume project root is the working directory)
-2. Paste the three download URLs into `R/01_download.R`.
-3. Run the scripts in order: `01_download.R` → `02_clean.R` → `03_explore.R` → `04_model.R` → `05_diagnostics.R`.
-4. Figures go to `output/figures/` and the odds-ratio table to `output/tables/`.
+2. `01_download.R` downloads the three `listings.csv.gz` files into `data/raw`.
+3. `02_clean.R` builds the analysis dataset (`data/processed/listings_clean.rds` and `.csv`)
+4. `03_explore.R` saves the rating-distribution and excellent-vs-price figures.
+5. `04_model.R` fits the models, saves `odds_ratios.csv` and the forest plot, and saves `model.rds` with the train/test split.
+6. `05_diagnostics.R` saves the ROC and calibration figures and prints AUC and other diagnostics.
+
+Run the following files in numbered order. Packages are installed automatically by `00_packages.R` if missing.
+Figures go to `output/figures/` and the odds-ratio table to `output/tables/`.
+
+### Key Findings
+
+Estimates are odds ratios (OR) with 95% profile-likelihood confidence intervals (CI), obtained from the final model fit on the 70% training set. The full table is in `output/tables/odds-ratios.csv`.
+
+| Term | OR | 95CI | Reading |
+|---|---|---|---|
+| Superhost | 2.84 | 2.60-3.11 | About 3x the odds of a 4.9+ rating |
+| Multi-listing host | 0.60 | 0.55-0.67 | About 40% lower odds |
+| Accommodates (+1 guest) | 0.91 | 0.89-0.94 | About 9% lower odds per extra guest |
+| Private room (vs entire home) | 0.99 | 0.88-1.12 | No clear difference |
+| log(price), Toronto | 1.45 | 1.33-1.59 | Higher price, higher odds |
+| log(price), Vancouver | 1.81 | 1.54-2.12 | Steepest of the three |
+| log(price), Ottawa | 1.42 | 1.16-1.75 | Similar to Toronto |
+
+- **RQ1** : Superhost status, multi-listing hosts, and capacity are clearly associated with 4.9+ ratings while private vs entire homes show no clear difference.
+- **RQ2** : Higher price is associated with higher odds in all three cities - most prevalent in Vancouver with an interval that overlaps the other two.
+- **Modest Prediction.** Held-out AUC of 0.670 against 0.673 on the training set - listing characteristics alone seperate top-rated listings poorly. 
 
 ### Limitations:
 
-TBD
+- **Same-host listings are not independent.** Hosts could have multiple listings meaning not all entries were independent.
+- **Establisthed listings only.** 10+ review threshhold rules out new/rarely booked listings.
+- **Singular snapshot.** Prices reflect a single point in time.
+- **Toronto dominant dataset.** Less precision for other cities so modest city difference is difficult to detect.
+- **Superhost overlaps with outcome.** The status and rating threshold are intuitive of eachother hence the variable is more of a marker rather a driver. 
 
 ### Moving Forward:
 
-TBD
+- Handle by host clustering.
+- Refit the model with a more relaxed review cutoff to see whether the odds ratio still holds.
+- Addition of later snapshots/repeat across seasons.
+- Adjust the weighting of city samples within the dataset.
+- Explore ratings of hosts before vs after receiving Superhost status.
 
 ### Acknowledgements:
 
