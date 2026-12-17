@@ -3,7 +3,7 @@ Listing characteristics and top ratings in Toronto, Vancouver, and Ottawa.
 
 STAT 429 individual poster project, University of Calgary, Fall 2026
 
-Inspired by past trips to **Toronto, Vancouver, and Ottawa,** this project investigates what makes a Canadian Airbnb listing truly "excellent". Using Inside Airbnb data for listings with at least 10 reviews, I apply **logistic regression** to identify which host and property characteristics increase the odds of earning a **4.9+ overall rating** - and test whether those drivers differ across the three cities.
+Inspired by past trips to **Toronto, Vancouver, and Ottawa,** this project investigates what makes a Canadian Airbnb listing truly "excellent". Using Inside Airbnb data for listings with at least 10 reviews, I apply **logistic regression** to identify which host and property characteristics increase the odds of earning a **4.9+ overall rating** - and test whether those drivers differ across the three cities (n = 13,322 listings).
 
 ### Research Questions:
 
@@ -47,8 +47,8 @@ airbnb-proj/
 │   └── tables/                     odds-ratio table
 ├── .gitignore                      files/folders to be ignored
 ├── AI_USE.md                       log of AI assistance
-├── README.md                       plain-text guide (YOU ARE HERE)
-├── airbnb-poster.Rproj             project config. file
+├── README.md                       
+├── airbnb-poster.Rproj             log of AI assistance
 └── bnb_excellence_poster.pdf       final poster
 ```
 
@@ -87,10 +87,10 @@ Estimates are odds ratios (OR) with 95% profile-likelihood confidence intervals 
 ### Limitations:
 
 - **Same-host listings are not independent.** Hosts could have multiple listings meaning not all entries were independent.
-- **Establisthed listings only.** 10+ review threshhold rules out new/rarely booked listings.
+- **Establisthed listings only.** 10+ review threshold rules out new/rarely booked listings.
 - **Singular snapshot.** Prices reflect a single point in time.
 - **Toronto dominant dataset.** Less precision for other cities so modest city difference is difficult to detect.
-- **Superhost overlaps with outcome.** The status and rating threshold are intuitive of eachother hence the variable is more of a marker rather a driver. 
+- **Superhost overlaps with outcome.** The status is awarded based on ratings, hence the variable is partly a marker rather than a driver.
 
 ### Moving Forward:
 
@@ -98,7 +98,7 @@ Estimates are odds ratios (OR) with 95% profile-likelihood confidence intervals 
 - Refit the model with a more relaxed review cutoff to see whether the odds ratio still holds.
 - Addition of later snapshots/repeat across seasons.
 - Adjust the weighting of city samples within the dataset.
-- Explore ratings of hosts before vs after receiving Superhost status.
+- Explore ratings of hosts before vs after receiving Superhost status...or not at all.
 
 ### Acknowledgements:
 
