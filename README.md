@@ -49,7 +49,7 @@ airbnb-proj/
 ├── AI_USE.md                       log of AI assistance
 ├── README.md                       
 ├── airbnb-poster.Rproj             log of AI assistance
-└── darrencheng_stat429_poster.pdf  final poster
+└── bnb_excellence_poster.pdf       final poster
 ```
 
 ### Workflow:
