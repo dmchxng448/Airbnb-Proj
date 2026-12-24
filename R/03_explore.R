@@ -53,12 +53,12 @@ d |> group_by(room_type) |> summarise(p_excellent = mean(excellent), n = n()) |>
 # 1 Entire home/apt       0.458  9906
 # 2 Private room          0.377  3416
 
-d |> group_by(multi_host) |> summarise(p = mean(excellent), n = n()) |> print()   # little effect - ignore
+d |> group_by(multi_host) |> summarise(p = mean(excellent), n = n()) |> print()
 # multi_host     p     n
 # FALSE      0.486  8350
 # TRUE       0.355  4972
 
-d |> group_by(accommodates) |> summarise(p = mean(excellent), n = n()) |> print()   # little effect - ignore
+d |> group_by(accommodates) |> summarise(p = mean(excellent), n = n()) |> print()
 # accommodates     p     n
 #            1 0.384   898
 #            2 0.448  4662
