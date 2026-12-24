@@ -68,7 +68,7 @@ Figures go to `output/figures/` and the odds-ratio table to `output/tables/`.
 
 ### Key Findings
 
-Estimates are odds ratios (OR) with 95% profile-likelihood confidence intervals (CI), obtained from the final model fit on the 70% training set (n = 13,322 listings). The full table is in `output/tables/odds_ratios.csv`.
+Estimates are odds ratios (OR) with 95% profile-likelihood confidence intervals (CI), obtained from the final model fit on the 70% training set (9325/13,322 listings). The full table is in `output/tables/odds_ratios.csv`.
 
 | Term | OR | 95% CI | Reading |
 |---|---|---|---|
